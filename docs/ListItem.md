@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **conditions** | Option<[**models::ConditionNode**](ConditionNode.md)> |  | [optional]
 **effects** | Option<[**Vec<models::Effect>**](Effect.md)> |  | [optional]
 **is_weapon** | Option<**bool**> |  | [optional]
+**enhanceable** | Option<**bool**> | Whether smithmagic can modify the item, from the game's own item flag (ItemFlags.Enhanceable). Only present when requested with fields[item]=enhanceable. | [optional]
 **pods** | Option<**i32**> |  | [optional]
 **parent_set** | Option<[**models::TranslatedId**](TranslatedId.md)> |  | [optional]
 **critical_hit_probability** | Option<**i32**> |  | [optional]

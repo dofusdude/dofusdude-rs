@@ -23,6 +23,9 @@ pub struct Equipment {
     pub r#type: Option<Box<models::TranslatedId>>,
     #[serde(rename = "is_weapon", skip_serializing_if = "Option::is_none")]
     pub is_weapon: Option<bool>,
+    /// Whether smithmagic can modify the item, from the game's own item flag (ItemFlags.Enhanceable).
+    #[serde(rename = "enhanceable", skip_serializing_if = "Option::is_none")]
+    pub enhanceable: Option<bool>,
     #[serde(rename = "level", skip_serializing_if = "Option::is_none")]
     pub level: Option<i32>,
     #[serde(rename = "pods", skip_serializing_if = "Option::is_none")]
@@ -49,6 +52,7 @@ impl Equipment {
             description: None,
             r#type: None,
             is_weapon: None,
+            enhanceable: None,
             level: None,
             pods: None,
             image_urls: None,

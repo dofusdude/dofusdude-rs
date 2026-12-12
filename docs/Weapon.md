@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **description** | Option<**String**> |  | [optional]
 **r#type** | Option<[**models::TranslatedId**](TranslatedId.md)> |  | [optional]
 **is_weapon** | Option<**bool**> | always true when the item is a weapon. Many fields are now available. Always check for this flag first when getting single equipment items. | [optional]
+**enhanceable** | Option<**bool**> | Whether smithmagic can modify the item, from the game's own item flag (ItemFlags.Enhanceable). | [optional]
 **level** | Option<**i32**> |  | [optional]
 **pods** | Option<**i32**> |  | [optional]
 **image_urls** | Option<[**models::Images**](Images.md)> |  | [optional]
