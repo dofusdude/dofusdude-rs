@@ -26,11 +26,11 @@ pub struct TwitterWebhook {
     #[serde(rename = "preview_length", skip_serializing_if = "Option::is_none")]
     pub preview_length: Option<i32>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
+    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "last_fired_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub last_fired_at: Option<Option<String>>,
+    pub last_fired_at: Option<Option<chrono::DateTime<chrono::FixedOffset>>>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<String>,
+    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl TwitterWebhook {
@@ -48,7 +48,6 @@ impl TwitterWebhook {
         }
     }
 }
-/// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Format {
     #[serde(rename = "discord")]

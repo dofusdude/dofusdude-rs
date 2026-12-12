@@ -51,7 +51,6 @@ impl PutAlmanaxWebhook {
         }
     }
 }
-/// 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Intervals {
     #[serde(rename = "daily")]

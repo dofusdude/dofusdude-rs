@@ -31,7 +31,7 @@ pub enum GetAlmanaxRangeError {
 
 
 /// Get a single date. There are not more details in the returned object than the normal range endpoint.
-pub async fn get_almanax_date(configuration: &configuration::Configuration, language: &str, date: String, level: Option<i32>) -> Result<models::Almanax, Error<GetAlmanaxDateError>> {
+pub async fn get_almanax_date(configuration: &configuration::Configuration, language: &str, date: chrono::NaiveDate, level: Option<i32>) -> Result<models::Almanax, Error<GetAlmanaxDateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_language = language;
     let p_path_date = date;
@@ -73,7 +73,7 @@ pub async fn get_almanax_date(configuration: &configuration::Configuration, lang
 }
 
 /// Get a range of dates, defaults to today + 6 following days but can specified by the query parameters.   filter[bonus_type] can be used seperately and does not have an effect on the other parameters.  range[from] changes the start date, everything else defaults to 6 following dates from this start date.  range[to] when used without anything else, it will use today as start date and this parameter as end. All ranges are inclusive.  range[from] + range[to] = inclusive range over the specified dates, should never be farther apart than 35 days.  range[from|to] + range[size] no need to specify the date, just following days with [from] (0 is today) or go backwards in time with only [to] and [size].  Not all combinations are listed but this should give you an idea how to they could work.
-pub async fn get_almanax_range(configuration: &configuration::Configuration, language: &str, filter_left_square_bracket_bonus_type_right_square_bracket: Option<&str>, range_left_square_bracket_from_right_square_bracket: Option<String>, range_left_square_bracket_to_right_square_bracket: Option<String>, range_left_square_bracket_size_right_square_bracket: Option<i32>, timezone: Option<&str>, level: Option<i32>) -> Result<Vec<models::Almanax>, Error<GetAlmanaxRangeError>> {
+pub async fn get_almanax_range(configuration: &configuration::Configuration, language: &str, filter_left_square_bracket_bonus_type_right_square_bracket: Option<&str>, range_left_square_bracket_from_right_square_bracket: Option<chrono::NaiveDate>, range_left_square_bracket_to_right_square_bracket: Option<chrono::NaiveDate>, range_left_square_bracket_size_right_square_bracket: Option<i32>, timezone: Option<&str>, level: Option<i32>) -> Result<Vec<models::Almanax>, Error<GetAlmanaxRangeError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_language = language;
     let p_query_filter_left_square_bracket_bonus_type_right_square_bracket = filter_left_square_bracket_bonus_type_right_square_bracket;

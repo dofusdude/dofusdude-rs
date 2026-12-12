@@ -33,6 +33,9 @@ pub struct ListItem {
     pub effects: Option<Option<Vec<models::Effect>>>,
     #[serde(rename = "is_weapon", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub is_weapon: Option<Option<bool>>,
+    /// Whether smithmagic can modify the item, from the game's own item flag (ItemFlags.Enhanceable). Only present when requested with fields[item]=enhanceable.
+    #[serde(rename = "enhanceable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enhanceable: Option<Option<bool>>,
     #[serde(rename = "pods", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub pods: Option<Option<i32>>,
     #[serde(rename = "parent_set", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -62,6 +65,7 @@ impl ListItem {
             conditions: None,
             effects: None,
             is_weapon: None,
+            enhanceable: None,
             pods: None,
             parent_set: None,
             critical_hit_probability: None,

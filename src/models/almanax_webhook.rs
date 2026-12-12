@@ -40,11 +40,11 @@ pub struct AlmanaxWebhook {
     #[serde(rename = "weekly_weekday", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub weekly_weekday: Option<Option<WeeklyWeekday>>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
+    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "last_fired_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub last_fired_at: Option<Option<String>>,
+    pub last_fired_at: Option<Option<chrono::DateTime<chrono::FixedOffset>>>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<String>,
+    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl AlmanaxWebhook {
